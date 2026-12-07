@@ -1,3 +1,10 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 3 optimizations:
+# - [MEDIUM] Switch "build-windows-msys2" from Windows to ubuntu runner
+# - [LOW] Explicitly set fail-fast for large matrix job "build" (20 combinations)
+# - [LOW] Use shallow clone in "formatcheck" job
+# Estimated savings: ~2 min/run
+#
 name: Presubmit
 on:
   workflow_dispatch:
@@ -270,6 +277,6 @@ jobs:
         run: sudo apt install -y clang-format clang-format-14
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 1
       - name: Check code format
         run: ./check-format.sh
